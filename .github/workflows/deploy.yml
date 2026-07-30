@@ -1,0 +1,71 @@
+name: Deploy The Digital Frontier
+
+# Publishes the world to GitHub Pages on every push to the default branch, and
+# can be run by hand from the Actions tab for any branch.
+#
+# The site is exported to fully static files (see `next.config.ts`): every route
+# is either static or client-rendered, so nothing is lost by dropping the Node
+# server. That also means the same output can be dropped on any CDN.
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Never let two deploys race; queue instead, and don't cancel a run that is
+# already publishing.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Type-check
+        run: npx tsc --noEmit
+
+      - name: Build static export
+        env:
+          NEXT_OUTPUT_MODE: export
+          # GitHub Pages project sites are served from /<repo>, so assets need
+          # the prefix. Delete this line if you point a custom domain at the
+          # repository, since that serves from the root.
+          NEXT_PUBLIC_BASE_PATH: /${{ github.event.repository.name }}
+        run: npm run build
+
+      - name: Disable Jekyll
+        # Without this, GitHub Pages strips the _next/ directory because Jekyll
+        # ignores underscore-prefixed paths — which silently breaks every chunk.
+        run: touch out/.nojekyll
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./out
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

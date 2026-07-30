@@ -1,0 +1,47 @@
+# info.gitignore — reference copy of this project's ignore rules.
+#
+# The brief asks for the gitignore reference to live here under a visible
+# filename, because Android file managers hide dotfiles. The file git actually
+# reads is `.gitignore`; this is the readable, annotated twin of it. If you edit
+# one, edit the other.
+
+# ── Dependencies ─────────────────────────────────────────────────────────────
+node_modules/
+.pnp
+.pnp.*
+.yarn/*
+
+# ── Build output ─────────────────────────────────────────────────────────────
+.next/          # Next.js build cache and server output
+out/            # static export target (GitHub Pages deploys from here)
+build/
+dist/
+
+# ── Environment ──────────────────────────────────────────────────────────────
+# keys.env IS committed — it holds public configuration and documentation only.
+# Real secrets go in .env.local, which never leaves your machine.
+.env
+.env.local
+.env*.local
+
+# ── Tooling ──────────────────────────────────────────────────────────────────
+*.tsbuildinfo
+next-env.d.ts
+.vercel/
+.turbo/
+
+# ── Logs ─────────────────────────────────────────────────────────────────────
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# ── OS noise ─────────────────────────────────────────────────────────────────
+.DS_Store
+*.pem
+Thumbs.db
+
+# ── Test and coverage output ─────────────────────────────────────────────────
+/coverage
+/playwright-report/
+/test-results/

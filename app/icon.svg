@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- TwinWaves: two offset waves in neon blue on the world's deep navy. -->
+  <rect width="64" height="64" rx="14" fill="#070a14" />
+  <g fill="none" stroke-width="5" stroke-linecap="round">
+    <path d="M8 26c6-9 12-9 18 0s12 9 18 0 12-9 12 0" stroke="#00c8ff" opacity="0.95" />
+    <path d="M8 42c6-9 12-9 18 0s12 9 18 0 12-9 12 0" stroke="#00ffcc" opacity="0.8" />
+  </g>
+</svg>
