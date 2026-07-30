@@ -1,15 +1,21 @@
 name: Deploy The Digital Frontier
 
-# Publishes the world to GitHub Pages on every push to the default branch, and
-# can be run by hand from the Actions tab for any branch.
+# Builds the world on every push, and publishes it to GitHub Pages from the
+# repository's default branch.
 #
 # The site is exported to fully static files (see `next.config.ts`): every route
 # is either static or client-rendered, so nothing is lost by dropping the Node
 # server. That also means the same output can be dropped on any CDN.
+#
+# The deploy job deliberately tests `github.event.repository.default_branch`
+# rather than hard-coding a branch name. GitHub's `github-pages` environment
+# only permits deployments from the default branch, so a hard-coded `main` fails
+# with "not allowed to deploy to github-pages due to environment protection
+# rules" on any repo whose default is named something else. Reading it at run
+# time means renaming the default branch needs no edit here.
 
 on:
   push:
-    branches: [main, master]
   workflow_dispatch:
 
 permissions:
@@ -67,6 +73,9 @@ jobs:
 
   deploy:
     needs: build
+    # Only the default branch may publish; every other branch stops at build,
+    # which still gives type-check and build coverage as ordinary CI.
+    if: github.ref_name == github.event.repository.default_branch
     runs-on: ubuntu-latest
     environment:
       name: github-pages
