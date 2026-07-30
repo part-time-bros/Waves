@@ -12,7 +12,7 @@ import { useEffect, useRef } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 
-import { FOG_DENSITY, PALETTE, WATER_EDGE_Z } from '@/lib/worldConfig';
+import { FOG_DENSITY, PALETTE, WATER_EDGE_Z, WATER_LAYER } from '@/lib/worldConfig';
 import { useWorldStore } from '@/store/worldStore';
 import { useProximitySystem } from '@/hooks/useBuildingProximity';
 
@@ -71,6 +71,13 @@ function ReadinessProbe() {
 
 export function WorldScene() {
   const getOpenness = useProximitySystem();
+  const camera = useThree((state) => state.camera);
+
+  // The backwater lives on its own layer to keep it out of the ground's
+  // reflection; the player still has to see it.
+  useEffect(() => {
+    camera.layers.enable(WATER_LAYER);
+  }, [camera]);
 
   return (
     <>

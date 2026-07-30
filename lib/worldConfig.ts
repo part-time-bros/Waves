@@ -36,6 +36,18 @@ export const PALETTE = {
 export const SPAWN = { x: 0, y: 1.7, z: 56 } as const;
 
 /**
+ * Render layer for the backwater.
+ *
+ * The wet ground is a planar mirror at y=0 and the water sits at y=-0.35 —
+ * near enough to coplanar that reflecting it lands its own image back on top
+ * of itself, smearing teal across the whole plaza. drei's reflector renders
+ * with its own camera on layer 0 and never copies the main camera's layers,
+ * so putting the water on its own layer removes it from the reflection while
+ * leaving it fully visible to the player.
+ */
+export const WATER_LAYER = 1;
+
+/**
  * Scene fog density. Shared, because three.js only injects its fog chunks into
  * its own materials — every custom shader in `shaders/` applies fog itself and
  * must use the same value as the scene's `fogExp2`.

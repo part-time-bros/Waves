@@ -53,7 +53,11 @@ export default function RootLayout({
     <html lang="en">
       <head>
         {/* The neon signs are drawn to a canvas with these faces, so they must
-            be loaded before the world paints — hence preload, not just link. */}
+            be loaded before the world paints — hence preload, not just link.
+            These are the exact subset files the signs need: bebas-neue-1 is
+            latin, noto-malayalam-0 is the malayalam subset. Preloading any
+            other file in the family fetches bytes the signs never use and
+            leaves the real one to load late. */}
         <link
           rel="preload"
           as="font"
@@ -65,7 +69,7 @@ export default function RootLayout({
           rel="preload"
           as="font"
           type="font/woff2"
-          href={`${basePath}/fonts/noto-malayalam-2.woff2`}
+          href={`${basePath}/fonts/noto-malayalam-0.woff2`}
           crossOrigin="anonymous"
         />
         <link rel="stylesheet" href={`${basePath}/fonts.css`} />

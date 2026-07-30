@@ -85,8 +85,8 @@ void main() {
 
   vec3 color = uDeepColor;
   color += uGlowColor * algae * uGlowStrength;
-  color += uGlowColor * rim * 0.28;
-  color += uNeonColor * rim * 0.15;
+  color += uGlowColor * rim * 0.42;
+  color += uNeonColor * rim * 0.22;
   color += vec3(0.6, 0.95, 1.0) * ring * 0.3;
   color += uGlowColor * max(vWave, 0.0) * 0.1;
 
